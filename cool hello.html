@@ -1,0 +1,46 @@
+<style>
+    .hello-container {
+  text-align: center; /* Center the text */
+  font-family: Arial, sans-serif; /* Choose a font */
+  font-size: 4em; /* Adjust font size */
+  color: #333; /* Set text color */
+}
+
+.letter {
+  display: inline-block; /* Allows individual transformation */
+  animation: bounce 1s infinite alternate ease-in-out; /* Apply animation */
+}
+
+/* Stagger the animation delay for each letter */
+.letter:nth-child(1) { animation-delay: 0s; }
+.letter:nth-child(2) { animation-delay: 0.1s; }
+.letter:nth-child(3) { animation-delay: 0.2s; }
+.letter:nth-child(4) { animation-delay: 0.3s; }
+.letter:nth-child(5) { animation-delay: 0.4s; }
+.letter:nth-child(6) { animation-delay: 0.5s; }
+.letter:nth-child(7) { animation-delay: 0.6s; }
+.letter:nth-child(8) { animation-delay: 0.7s; }
+
+/* Define the 'bounce' animation */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0); /* Start and end at original position */
+  }
+  50% {
+    transform: translateY(-3px); /* Move up in the middle of the animation */
+  }
+}
+</style>
+
+<div class="hello-container">
+  <button>
+    <span class="letter">G</span>
+  <span class="letter">e</span>
+  <span class="letter">n</span>
+  <span class="letter">e</span>
+  <span class="letter">r</span>
+    <span class="letter">a</span>
+      <span class="letter">t</span>
+        <span class="letter">e</span>
+  </button>
+</div>
