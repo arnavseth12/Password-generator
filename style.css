@@ -45,21 +45,79 @@ body{
 
 .display img{
     width: 30px;
-    cursor: pointer;
 }
 
 .display input{
     border: 0;
     outline: 0;
     font-size: 24px;
+    min-width: 0;
+    flex: 1;
 }
 
-.container button img{
+.copy-button{
+    border: 0;
+    background: transparent;
+    padding: 4px;
+    cursor: pointer;
+}
+
+.options{
+    margin: -10px 0 28px;
+    padding: 22px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 8px;
+}
+
+.length-control, .strength-heading{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.length-control{font-size: 16px;}
+.length-control span{font-weight: 600; color: #dad7cd;}
+
+#length{
+    width: 100%;
+    margin: 12px 0 18px;
+    accent-color: #dad7cd;
+}
+
+.choices{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    font-size: 14px;
+}
+
+.choices label{display: flex; align-items: center; gap: 8px;}
+.choices input{accent-color: #dad7cd; width: 16px; height: 16px;}
+
+.strength{margin-top: 22px;}
+.strength-heading{font-size: 14px;}
+.strength-heading strong{color: #dad7cd;}
+.strength-track{height: 8px; margin-top: 9px; overflow: hidden; background: rgba(255,255,255,.25); border-radius: 8px;}
+#strength-fill{height: 100%; width: 0; background: #e76f51; border-radius: inherit; transition: width .2s ease, background .2s ease;}
+#strength-fill.fair{background: #f4a261;}
+#strength-fill.strong{background: #a3b18a;}
+.strength p{margin-top: 8px; color: rgba(255,255,255,.82); font-size: 12px;}
+
+@media (max-width: 600px){
+    .container{margin: 10% auto; width: 88%;}
+    .container h1{font-size: 34px;}
+    .display{padding: 18px 14px; margin-top: 32px;}
+    .display input{font-size: 18px;}
+    .options{padding: 16px;}
+}
+
+.generate-button img{
     width: 28px;
     margin-right: 10px;
 }
 
-.container button{
+.generate-button{
     border: 0;
     outline: 0;
     background: #dad7cd;

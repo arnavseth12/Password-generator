@@ -11,10 +11,25 @@
     <div class="container">
         <h1> Generate a <br><span>Random Password</span></h1>
         <div class="display">
-            <input type="text" id="password" placeholder="Password">
-            <img src="Copybutton.png" onclick="copyPassword()">
+            <input type="text" id="password" placeholder="Password" aria-label="Password to check or copy" autocomplete="off" spellcheck="false">
+            <button class="copy-button" type="button" onclick="copyPassword()" aria-label="Copy password"><img src="Copybutton.png" alt=""></button>
         </div>
-        <button onclick="createPassword()"><img src="Lightning bolot.png">
+        <section class="options" aria-label="Password options">
+            <label class="length-control" for="length">Password length <span id="length-value">12</span></label>
+            <input id="length" type="range" min="4" max="64" value="12">
+            <div class="choices">
+                <label><input type="checkbox" id="uppercase" checked> Uppercase</label>
+                <label><input type="checkbox" id="lowercase" checked> Lowercase</label>
+                <label><input type="checkbox" id="numbers" checked> Numbers</label>
+                <label><input type="checkbox" id="symbols" checked> Symbols</label>
+            </div>
+            <div class="strength" aria-live="polite">
+                <div class="strength-heading"><span>Password strength</span><strong id="strength-label">Enter a password</strong></div>
+                <div class="strength-track"><div id="strength-fill"></div></div>
+                <p id="strength-hint">Type a password above or generate one to check it.</p>
+            </div>
+        </section>
+        <button class="generate-button" onclick="createPassword()"><img src="Lightning bolot.png">
             <span class="letter">G</span>
             <span class="letter">e</span>
             <span class="letter">n</span>
@@ -29,31 +44,72 @@
 <script>
 
 const passwordBox = document.getElementById("password");
-const length = 12;
+const lengthControl = document.getElementById("length");
+const charSets = {
+    uppercase: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    lowercase: "abcdefghijklmnopqrstuvwxyz",
+    numbers: "0123456789",
+    symbols: "@#$%^&*()_+~|}{[]></-=}"
+};
 
-const upperCase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-const lowerCase = "abcdefghijklmnopqrstuvwxyz"
-const number = "0123456789"
-const symbol = "@#$%^&*()_+~|}{[]></-=}"
-
-const allChars = upperCase + lowerCase + number + symbol;
+lengthControl.addEventListener("input", () => {
+    document.getElementById("length-value").textContent = lengthControl.value;
+});
+passwordBox.addEventListener("input", checkStrength);
 
 function createPassword(){
+    const selectedSets = Object.keys(charSets)
+        .filter(name => document.getElementById(name).checked)
+        .map(name => charSets[name]);
+    if (selectedSets.length === 0) {
+        document.getElementById("strength-hint").textContent = "Choose at least one character type to generate a password.";
+        return;
+    }
+    const allChars = selectedSets.join("");
     let password = "";
-    password += upperCase[Math.floor(Math.random() * upperCase.length)];
-    password += lowerCase[Math.floor(Math.random() * lowerCase.length)];
-    password += number[Math.floor(Math.random() * number.length)];
-    password += symbol[Math.floor(Math.random() * symbol.length)];
-
-    while(length > password.length){
+    selectedSets.forEach(set => password += set[Math.floor(Math.random() * set.length)]);
+    while(Number(lengthControl.value) > password.length){
          password += allChars[Math.floor(Math.random() * allChars.length)];
     }
-    passwordBox.value = password;
+    passwordBox.value = password.split("").sort(() => Math.random() - 0.5).join("");
+    checkStrength();
 }
 
-function copyPassword(){
-    passwordBox.select();
-    document.execCommand("copy");
+async function copyPassword(){
+    if (!passwordBox.value) return;
+    try {
+        await navigator.clipboard.writeText(passwordBox.value);
+        document.getElementById("strength-hint").textContent = "Password copied to clipboard.";
+    } catch {
+        passwordBox.select();
+        document.execCommand("copy");
+        document.getElementById("strength-hint").textContent = "Password copied to clipboard.";
+    }
+}
+
+function checkStrength(){
+    const value = passwordBox.value;
+    const label = document.getElementById("strength-label");
+    const fill = document.getElementById("strength-fill");
+    const hint = document.getElementById("strength-hint");
+    if (!value) {
+        label.textContent = "Enter a password";
+        fill.style.width = "0%";
+        fill.className = "";
+        hint.textContent = "Type a password above or generate one to check it.";
+        return;
+    }
+    let score = 0;
+    if (value.length >= 8) score++;
+    if (value.length >= 12) score++;
+    if (/[a-z]/.test(value) && /[A-Z]/.test(value)) score++;
+    if (/\d/.test(value)) score++;
+    if (/[^A-Za-z0-9]/.test(value)) score++;
+    const levels = ["Very weak", "Weak", "Fair", "Good", "Strong", "Strong"];
+    label.textContent = levels[score];
+    fill.style.width = `${Math.max(12, score * 20)}%`;
+    fill.className = score < 2 ? "weak" : score < 4 ? "fair" : "strong";
+    hint.textContent = value.length < 8 ? "Try at least 8 characters; longer passwords are harder to guess." : "Use a mix of character types and make it unique to this account.";
 }
 
 
