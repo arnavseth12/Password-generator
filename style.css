@@ -60,7 +60,18 @@ body{
     background: transparent;
     padding: 4px;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #588157;
+    font-size: 12px;
 }
+
+.utility-button{border: 0; background: transparent; color: #588157; cursor: pointer; font-size: 14px; padding: 5px;}
+.preset-control{display: block; margin-bottom: 7px; font-size: 14px;}
+#preset{width: 100%; padding: 9px; margin-bottom: 16px; border: 0; border-radius: 4px; color: #333; background: #fff; font: inherit;}
+.mode-choice{margin-bottom: 16px;}
+.choices .full-choice{grid-column: 1 / -1;}
 
 .options{
     margin: -10px 0 28px;
